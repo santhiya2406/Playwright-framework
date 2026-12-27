@@ -8,13 +8,11 @@ test.describe("Search Tests", ()=>{
     })
 
     test("Verify search", async({searchPage})=>{
-        const responsePromise = searchPage.page.waitForResponse(
-  response => response.url().includes('/products') && response.status() === 200
-);
         await searchPage.enterSearchWord("Thor Hammer");
+        const response = searchPage.responsePromise();
         await searchPage.searchClick();
+        await response;
         await expect(searchPage.getSearchHeading("Thor Hammer")).toBeVisible();
-        await responsePromise;
         await expect(searchPage.products).toHaveCount(1);
         await expect(searchPage.products).toHaveText("Thor Hammer");
     })

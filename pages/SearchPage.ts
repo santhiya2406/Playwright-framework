@@ -31,6 +31,14 @@ export class SearchPage extends BasePage{
         await this.searchField.fill(word);
     }
 
+    responsePromise()
+    {
+         return this.page.waitForResponse(
+            response => response.url().includes('/products') && 
+            response.status() === 200
+);
+    }
+
     async searchClick() {
     await this.searchButton.click();
     await expect(this.searchCompleted).toBeVisible();
